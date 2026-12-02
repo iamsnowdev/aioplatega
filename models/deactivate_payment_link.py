@@ -1,12 +1,15 @@
 from pydantic import Field
 
 from .common import CamelModel
-
 from ..enums import (
     UsageMode,
     PaymentMode,
     PaymentMethod
 )
+
+
+class DeactivatePaymentLinkRequest(CamelModel):
+    expected_revision: str
 
 
 class DeactivatePaymentLinkResponse(CamelModel):

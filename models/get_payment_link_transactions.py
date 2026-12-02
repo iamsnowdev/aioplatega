@@ -11,3 +11,10 @@ class GetPaymentLinkTransactionsItems(CamelModel):
     status: str | None = None
     payment_method: PaymentMethod | None = None
     created_at: str | None = None
+
+
+class GetPaymentLinkTransactionsResponse(CamelModel):
+    items: list[GetPaymentLinkTransactionsItems] | None = None
+    total_count: int | None = None
+    page: int | None = None
+    page_size: int | None = None

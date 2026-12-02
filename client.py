@@ -28,7 +28,8 @@ from .models import (
     ExportTransactionsCSVRequest,
     ExportTransactionsCSVResponse,
     ExportTransactionsExcelRequest,
-    ExportTransactionsExcelResponse
+    ExportTransactionsExcelResponse,
+    ExportTransactionsJSONRequest
 )
 
 from .exceptions import PlategaAPIError
@@ -371,3 +372,26 @@ class PlategaClient:
         )
 
         return ExportTransactionsExcelResponse.model_validate(data)
+
+
+    # Export transactions to JSON
+    async def export_transactions_json(
+        self,
+        request: ExportTransactionsJSONRequest
+    ):
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json",
+            exclude_none=True
+        )
+        headers = {
+            "accept": "text/plain"
+        }
+        data = await self._handle_response(
+            method="POST",
+            url="/transaction/export/json",
+            payload=payload,
+            headers=headers
+        )
+
+        return data

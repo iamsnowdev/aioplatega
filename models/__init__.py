@@ -54,6 +54,9 @@ from .export_transactions_excel import (
     ExportTransactionsExcelRequest,
     ExportTransactionsExcelResponse
 )
+from .export_transactions_json import (
+    ExportTransactionsJSONRequest
+)
 
 
 __all__ = [
@@ -119,9 +122,12 @@ __all__ = [
 
     # Export transactions to CSV
     "ExportTransactionsCSVRequest",
-    "ExportTransactionsCSVResponse"
+    "ExportTransactionsCSVResponse",
 
     # Export transactions to Excel
     "ExportTransactionsExcelRequest",
-    "ExportTransactionsExcelResponse"
+    "ExportTransactionsExcelResponse",
+
+    # Export transactions to JSON
+    "ExportTransactionsJSONRequest"
 ]

@@ -50,6 +50,10 @@ from .export_transactions_csv import (
     ExportTransactionsCSVRequest,
     ExportTransactionsCSVResponse
 )
+from .export_transactions_excel import (
+    ExportTransactionsExcelRequest,
+    ExportTransactionsExcelResponse
+)
 
 
 __all__ = [
@@ -116,4 +120,8 @@ __all__ = [
     # Export transactions to CSV
     "ExportTransactionsCSVRequest",
     "ExportTransactionsCSVResponse"
+
+    # Export transactions to Excel
+    "ExportTransactionsExcelRequest",
+    "ExportTransactionsExcelResponse"
 ]

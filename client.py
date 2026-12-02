@@ -26,7 +26,9 @@ from .models import (
     GetQRResponse,
     GetPaymentResponse,
     ExportTransactionsCSVRequest,
-    ExportTransactionsCSVResponse
+    ExportTransactionsCSVResponse,
+    ExportTransactionsExcelRequest,
+    ExportTransactionsExcelResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -346,3 +348,26 @@ class PlategaClient:
         )
 
         return ExportTransactionsCSVResponse.model_validate(data)
+
+
+    # Export transactions to Excel
+    async def export_transactions_excel(
+        self,
+        request: ExportTransactionsExcelRequest
+    ) -> ExportTransactionsExcelResponse:
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json",
+            exclude_none=True
+        )
+        headers = {
+            "accept": "text/plain"
+        }
+        data = await self._handle_response(
+            method="POST",
+            url="/transaction/export/excel",
+            payload=payload,
+            headers=headers
+        )
+
+        return ExportTransactionsExcelResponse.model_validate(data)

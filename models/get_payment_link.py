@@ -1,7 +1,6 @@
 from pydantic import Field
 
 from .common import CamelModel
-
 from ..enums import (
     UsageMode,
     PaymentMode,

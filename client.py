@@ -1,0 +1,199 @@
+import aiohttp
+import uuid
+
+from typing import Any
+
+from .models import (
+    CreateSubscriptionRequest,
+    CreateSubscriptionResponse,
+    GetSubscriptionResponse,
+    GetSubscriptionsResponse,
+    CancelSubscriptionResponse,
+    SubscriptionUpdateSupportedResponse,
+    UpdateSubscriptionRequest,
+    UpdateSubscriptionResponse,
+    SubscriptionTrialSupportedResponse,
+    CreatePaymentLinkRequest,
+    CreatePaymentLinkResponse
+)
+
+from .exceptions import PlategaAPIError
+
+
+class PlategaClient:
+    def __init__(
+        self,
+        merchant_id: str,
+        secret_key: str,
+        base_url: str = "https://app.platega.io"
+    ):
+        self.merchant_id = merchant_id
+        self.secret_key = secret_key
+        self.base_url = base_url
+        self._headers = {
+            "X-MerchantId": self.merchant_id,
+            "X-Secret": self.secret_key,
+            "Content-Type": "application/json"
+        }
+        self._session: aiohttp.ClientSession | None = None
+
+
+    def _get_session(self) -> aiohttp.ClientSession:
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession(
+                base_url=self.base_url,
+                headers=self._headers
+            )
+
+        return self._session
+
+
+    async def _handle_response(
+        self,
+        method: str,
+        url: str,
+        payload: dict[str, Any] | None = None,
+        headers: dict[str, str] | None = None
+    ) -> dict[str, Any]:
+        session = self._get_session()
+
+        async with session.request(
+            method=method,
+            url=url,
+            json=payload,
+            headers=headers
+        ) as response:
+            if response.status >= 400:
+                message = await response.text()
+
+                raise PlategaAPIError(
+                    status_code=response.status,
+                    message=message
+                )
+            elif response.status == 204:
+                return {}
+            
+            return await response.json()
+
+
+    # Subscriptions
+    # Create subscription
+    async def create_subscription(
+        self,
+        request: CreateSubscriptionRequest
+    ) -> CreateSubscriptionResponse:
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        data = await self._handle_response(
+            method="POST",
+            url="/transaction/process",
+            payload=payload
+        )
+
+        return CreateSubscriptionResponse.model_validate(data)
+
+
+    # Get subscription
+    async def get_subscription(
+        self,
+        subscription_id: str
+    ) -> GetSubscriptionResponse:
+        data = await self._handle_response(
+            method="GET",
+            url=f"/subscription/{subscription_id}"
+        )
+
+        return GetSubscriptionResponse.model_validate(data)
+
+
+    # Get subscriptions
+    async def get_subscriptions(self) -> GetSubscriptionsResponse:
+        data = await self._handle_response(
+            method="GET",
+            url="/subscription"
+        )
+
+        return GetSubscriptionsResponse.model_validate(data)
+
+
+    # Cancel subscription
+    async def cancel_subscription(
+        self,
+        subscription_id: str
+    ) -> CancelSubscriptionResponse:
+        data = await self._handle_response(
+            method="POST",
+            url=f"subscription/{subscription_id}/cancel"
+        )
+
+        return CancelSubscriptionResponse.model_validate(data)
+
+
+    # Subscription update supported
+    async def subscription_update_supported(
+        self,
+        subscription_id: str
+    ) -> SubscriptionUpdateSupportedResponse:
+        data = await self._handle_response(
+            method="GET",
+            url=f"/subscription/{subscription_id}/update-supported"
+        )
+
+        return SubscriptionUpdateSupportedResponse.model_validate(data)
+
+
+    # Update subscription
+    async def update_subscription(
+        self,
+        subscription_id: str,
+        request: UpdateSubscriptionRequest
+    ) -> UpdateSubscriptionResponse:
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        data = await self._handle_response(
+            method="POST",
+            url=f"/subscription/{subscription_id}/update",
+            payload=payload
+        )
+
+        return UpdateSubscriptionResponse.model_validate(data)
+
+
+    # Subscription trial supported
+    async def subscription_trial_supported(self) -> SubscriptionTrialSupportedResponse:
+        data = await self._handle_response(
+            method="GET",
+            url="/subscription/trial-supported"
+        )
+
+        return SubscriptionTrialSupportedResponse.model_validate(data)
+
+
+    # Payment links
+    # Create payment link
+    async def create_payment_link(
+        self,
+        request: CreatePaymentLinkRequest,
+        idempotancy_key: str | uuid.UUID | None = None
+    ) -> CreatePaymentLinkResponse:
+        idempotancy_key = str(idempotancy_key or uuid.uuid4())
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json",
+            exclude_none=True
+        )
+        headers = {
+            "Idempotency-Key": idempotancy_key
+        }
+        data = await self._handle_response(
+            method="POST",
+            url="/v2/payment-links",
+            payload=payload,
+            headers=headers
+        )
+
+        return CreatePaymentLinkResponse.model_validate(data)

@@ -46,6 +46,10 @@ from .get_payment import (
     GetPaymentResponse,
     GetPaymentDetails
 )
+from .export_transactions_csv import (
+    ExportTransactionsCSVRequest,
+    ExportTransactionsCSVResponse
+)
 
 
 __all__ = [
@@ -107,5 +111,9 @@ __all__ = [
 
     # Get payment
     "GetPaymentResponse",
-    "GetPaymentDetails"
+    "GetPaymentDetails",
+
+    # Export transactions to CSV
+    "ExportTransactionsCSVRequest",
+    "ExportTransactionsCSVResponse"
 ]

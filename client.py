@@ -24,7 +24,9 @@ from .models import (
     CreatePaymentWithoutMethodRequest,
     CreatePaymentWithoutMethodResponse,
     GetQRResponse,
-    GetPaymentResponse
+    GetPaymentResponse,
+    ExportTransactionsCSVRequest,
+    ExportTransactionsCSVResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -321,3 +323,26 @@ class PlategaClient:
         )
 
         return GetPaymentResponse.model_validate(data)
+
+
+    # Export transactions to CSV
+    async def export_transactions_csv(
+        self,
+        request: ExportTransactionsCSVRequest
+    ) -> ExportTransactionsCSVResponse:
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json",
+            exclude_none=True
+        )
+        headers = {
+            "accept": "text/plain"
+        }
+        data = await self._handle_response(
+            method="POST",
+            url="/transaction/export/csv",
+            payload=payload,
+            headers=headers
+        )
+
+        return ExportTransactionsCSVResponse.model_validate(data)

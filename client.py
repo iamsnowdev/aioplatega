@@ -20,7 +20,9 @@ from .models import (
     DeactivatePaymentLinkRequest,
     DeactivatePaymentLinkResponse,
     CreatePaymentWithMethodRequest,
-    CreatePaymentWithMethodResponse
+    CreatePaymentWithMethodResponse,
+    CreatePaymentWithoutMethodRequest,
+    CreatePaymentWithoutMethodResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -270,3 +272,20 @@ class PlategaClient:
         )
 
         return CreatePaymentWithMethodResponse.model_validate(data)
+
+
+    async def create_payment_without_method(
+        self,
+        request: CreatePaymentWithoutMethodRequest
+    ) -> CreatePaymentWithoutMethodResponse:
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        data = await self._handle_response(
+            method="POST",
+            url="/v2/transaction/process",
+            payload=payload
+        )
+
+        return CreatePaymentWithoutMethodResponse.model_validate(data)

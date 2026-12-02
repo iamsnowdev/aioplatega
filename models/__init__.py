@@ -13,6 +13,8 @@ from .subscription_trial_supported_response import SubscriptionTrialSupportedRes
 from .create_payment_link_request import CreatePaymentLinkRequest
 from .create_payment_link_response import CreatePaymentLinkResponse
 from .get_payment_link_response import GetPaymentLinkResponse
+from .get_payment_link_transactions_items import GetPaymentLinkTransactionsItems
+from .get_payment_link_transactions_response import GetPaymentLinkTransactionsResponse
 
 
 __all__ = [
@@ -30,5 +32,7 @@ __all__ = [
     "SubscriptionTrialSupportedResponse",
     "CreatePaymentLinkRequest",
     "CreatePaymentLinkResponse",
-    "GetPaymentLinkResponse"
+    "GetPaymentLinkResponse",
+    "GetPaymentLinkTransactionsItems",
+    "GetPaymentLinkTransactionsResponse"
 ]

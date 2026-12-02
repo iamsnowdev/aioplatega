@@ -15,7 +15,8 @@ from .models import (
     SubscriptionTrialSupportedResponse,
     CreatePaymentLinkRequest,
     CreatePaymentLinkResponse,
-    GetPaymentLinkResponse
+    GetPaymentLinkResponse,
+    GetPaymentLinkTransactionsResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -211,3 +212,16 @@ class PlategaClient:
         )
 
         return GetPaymentLinkResponse.model_validate(data)
+
+
+    # Get payment link transactions
+    async def get_payment_link_transactions(
+        self,
+        payment_link_id: str
+    ) -> GetPaymentLinkTransactionsResponse:
+        data = await self._handle_response(
+            method="GET",
+            url=f"/v2/payment-links/{payment_link_id}/transactions"
+        )
+
+        return GetPaymentLinkTransactionsResponse.model_validate(data)

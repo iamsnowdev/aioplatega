@@ -22,7 +22,8 @@ from .models import (
     CreatePaymentWithMethodRequest,
     CreatePaymentWithMethodResponse,
     CreatePaymentWithoutMethodRequest,
-    CreatePaymentWithoutMethodResponse
+    CreatePaymentWithoutMethodResponse,
+    GetQRResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -274,6 +275,7 @@ class PlategaClient:
         return CreatePaymentWithMethodResponse.model_validate(data)
 
 
+    # Create payment without method
     async def create_payment_without_method(
         self,
         request: CreatePaymentWithoutMethodRequest
@@ -289,3 +291,17 @@ class PlategaClient:
         )
 
         return CreatePaymentWithoutMethodResponse.model_validate(data)
+
+
+    # H2H
+    # Get QR-H2H
+    async def get_qr(
+        self,
+        transaction_id: str
+    ) -> GetQRResponse:
+        data = await self._handle_response(
+            method="GET",
+            url=f"h2h/{transaction_id}"
+        )
+
+        return GetQRResponse.model_validate(data)

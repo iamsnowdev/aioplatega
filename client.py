@@ -16,7 +16,9 @@ from .models import (
     CreatePaymentLinkRequest,
     CreatePaymentLinkResponse,
     GetPaymentLinkResponse,
-    GetPaymentLinkTransactionsResponse
+    GetPaymentLinkTransactionsResponse,
+    DeactivatePaymentLinkRequest,
+    DeactivatePaymentLinkResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -225,3 +227,22 @@ class PlategaClient:
         )
 
         return GetPaymentLinkTransactionsResponse.model_validate(data)
+
+
+    # Deactivate payment link
+    async def deactivate_payment_link(
+        self,
+        payment_link_id: str,
+        request: DeactivatePaymentLinkRequest
+    ) -> DeactivatePaymentLinkResponse:
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        data = await self._handle_response(
+            method="POST",
+            url=f"/v2/payment-links/{payment_link_id}/deactivate",
+            payload=payload
+        )
+
+        return DeactivatePaymentLinkResponse.model_validate(data)

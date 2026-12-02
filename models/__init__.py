@@ -15,6 +15,8 @@ from .create_payment_link_response import CreatePaymentLinkResponse
 from .get_payment_link_response import GetPaymentLinkResponse
 from .get_payment_link_transactions_items import GetPaymentLinkTransactionsItems
 from .get_payment_link_transactions_response import GetPaymentLinkTransactionsResponse
+from .deactivate_payment_link_request import DeactivatePaymentLinkRequest
+from .deactivate_payment_link_response import DeactivatePaymentLinkResponse
 
 
 __all__ = [
@@ -34,5 +36,7 @@ __all__ = [
     "CreatePaymentLinkResponse",
     "GetPaymentLinkResponse",
     "GetPaymentLinkTransactionsItems",
-    "GetPaymentLinkTransactionsResponse"
+    "GetPaymentLinkTransactionsResponse",
+    "DeactivatePaymentLinkRequest",
+    "DeactivatePaymentLinkResponse"
 ]

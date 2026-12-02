@@ -13,7 +13,7 @@ class GetPaymentLinkResponse(CamelModel):
     id: str | None = None
     url: str | None = None
     name: str | None = None
-    desciption: str | None = None
+    description: str | None = None
     usage_mode: UsageMode | None = None
     payment_mode: PaymentMode | None = None
     payment_method: PaymentMethod | None = None

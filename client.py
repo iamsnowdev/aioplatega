@@ -23,7 +23,8 @@ from .models import (
     CreatePaymentWithMethodResponse,
     CreatePaymentWithoutMethodRequest,
     CreatePaymentWithoutMethodResponse,
-    GetQRResponse
+    GetQRResponse,
+    GetPaymentResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -282,7 +283,8 @@ class PlategaClient:
     ) -> CreatePaymentWithoutMethodResponse:
         payload = request.model_dump(
             by_alias=True,
-            mode="json"
+            mode="json",
+            exclude_none=True
         )
         data = await self._handle_response(
             method="POST",
@@ -301,7 +303,21 @@ class PlategaClient:
     ) -> GetQRResponse:
         data = await self._handle_response(
             method="GET",
-            url=f"h2h/{transaction_id}"
+            url=f"/h2h/{transaction_id}"
         )
 
         return GetQRResponse.model_validate(data)
+
+
+    # Transactions
+    # Get payment status
+    async def get_payment(
+        self,
+        transaction_id: str
+    ) -> GetPaymentResponse:
+        data = await self._handle_response(
+            method="GET",
+            url=f"/transaction/{transaction_id}"
+        )
+
+        return GetPaymentResponse.model_validate(data)

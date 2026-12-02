@@ -42,6 +42,10 @@ from .create_payment_without_method import (
     PaymentWithoutMethodMetadata
 )
 from .get_qr import GetQRResponse
+from .get_payment import (
+    GetPaymentResponse,
+    GetPaymentDetails
+)
 
 
 __all__ = [
@@ -99,5 +103,9 @@ __all__ = [
     "PaymentWithoutMethodMetadata",
 
     # Get QR
-    "GetQRResponse"
+    "GetQRResponse",
+
+    # Get payment
+    "GetPaymentResponse",
+    "GetPaymentDetails"
 ]

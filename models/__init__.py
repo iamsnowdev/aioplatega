@@ -12,6 +12,7 @@ from .update_subscription_response import UpdateSubscriptionResponse
 from .subscription_trial_supported_response import SubscriptionTrialSupportedResponse
 from .create_payment_link_request import CreatePaymentLinkRequest
 from .create_payment_link_response import CreatePaymentLinkResponse
+from .get_payment_link_response import GetPaymentLinkResponse
 
 
 __all__ = [
@@ -28,5 +29,6 @@ __all__ = [
     "UpdateSubscriptionResponse",
     "SubscriptionTrialSupportedResponse",
     "CreatePaymentLinkRequest",
-    "CreatePaymentLinkResponse"
+    "CreatePaymentLinkResponse",
+    "GetPaymentLinkResponse"
 ]

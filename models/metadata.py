@@ -1,7 +1,5 @@
-from pydantic import EmailStr
-
-from .common import CamelModel
+from pydantic import BaseModel, EmailStr
 
 
-class Metadata(CamelModel):
+class Metadata(BaseModel):
     user_email: EmailStr

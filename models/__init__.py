@@ -17,6 +17,10 @@ from .get_payment_link_transactions_items import GetPaymentLinkTransactionsItems
 from .get_payment_link_transactions_response import GetPaymentLinkTransactionsResponse
 from .deactivate_payment_link_request import DeactivatePaymentLinkRequest
 from .deactivate_payment_link_response import DeactivatePaymentLinkResponse
+from .create_payment_with_method_request import CreatePaymentWithMethodRequest
+from .create_payment_with_method_response import CreatePaymentWithMethodResponse
+from .payment_with_method_details import PaymentWithMethodDetails
+from .payment_with_method_metadata import PaymentWithMethodMetadata
 
 
 __all__ = [
@@ -38,5 +42,9 @@ __all__ = [
     "GetPaymentLinkTransactionsItems",
     "GetPaymentLinkTransactionsResponse",
     "DeactivatePaymentLinkRequest",
-    "DeactivatePaymentLinkResponse"
+    "DeactivatePaymentLinkResponse",
+    "CreatePaymentWithMethodRequest",
+    "CreatePaymentWithMethodResponse",
+    "PaymentWithMethodDetails",
+    "PaymentWithMethodMetadata"
 ]

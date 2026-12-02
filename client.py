@@ -18,7 +18,9 @@ from .models import (
     GetPaymentLinkResponse,
     GetPaymentLinkTransactionsResponse,
     DeactivatePaymentLinkRequest,
-    DeactivatePaymentLinkResponse
+    DeactivatePaymentLinkResponse,
+    CreatePaymentWithMethodRequest,
+    CreatePaymentWithMethodResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -88,7 +90,8 @@ class PlategaClient:
     ) -> CreateSubscriptionResponse:
         payload = request.model_dump(
             by_alias=True,
-            mode="json"
+            mode="json",
+            exclude_none=True
         )
         data = await self._handle_response(
             method="POST",
@@ -156,7 +159,8 @@ class PlategaClient:
     ) -> UpdateSubscriptionResponse:
         payload = request.model_dump(
             by_alias=True,
-            mode="json"
+            mode="json",
+            exclude_none=True
         )
         data = await self._handle_response(
             method="POST",
@@ -246,3 +250,23 @@ class PlategaClient:
         )
 
         return DeactivatePaymentLinkResponse.model_validate(data)
+
+
+    # Create payment
+    # Create payment with payment method
+    async def create_payment_with_method(
+        self,
+        request: CreatePaymentWithMethodRequest
+    ) -> CreatePaymentWithMethodResponse:
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json",
+            exclude_none=True
+        )
+        data = await self._handle_response(
+            method="POST",
+            url="/transaction/process",
+            payload=payload
+        )
+
+        return CreatePaymentWithMethodResponse.model_validate(data)

@@ -30,7 +30,8 @@ from .models import (
     ExportTransactionsExcelRequest,
     ExportTransactionsExcelResponse,
     ExportTransactionsJSONRequest,
-    GetBalancesResponse
+    GetBalancesResponse,
+    GetBalancesResponseData
 )
 
 from .exceptions import PlategaAPIError
@@ -400,10 +401,10 @@ class PlategaClient:
 
     # Balances
     # Get balances
-    async def get_balances(self) -> GetBalancesResponse:
+    async def get_balances(self) -> list[GetBalancesResponseData]:
         data = await self._handle_response(
             method="GET",
             url="/balance/all"
         )
 
-        return GetBalancesResponse.model_validate(data)
+        return GetBalancesResponse.model_validate(data).root

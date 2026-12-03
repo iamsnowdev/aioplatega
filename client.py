@@ -34,7 +34,10 @@ from .models import (
     GetBalancesResponseData,
     CancelSupportedResponse,
     CancelTransactionResponse,
-    CancelTransactionPartiallyResponse
+    CancelTransactionPartiallyResponse,
+    WithdrawCardHeaders,
+    WithdrawCardRequest,
+    WithdrawCardResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -73,15 +76,19 @@ class PlategaClient:
         method: str,
         url: str,
         payload: dict[str, Any] | None = None,
-        headers: dict[str, str] | None = None
+        headers: dict[str, str] | None = None,
+        replace_headers: bool = False
     ) -> dict[str, Any]:
         session = self._get_session()
+
+        skip_headers = set(session.headers.keys()) if replace_headers else None
 
         async with session.request(
             method=method,
             url=url,
             json=payload,
-            headers=headers
+            headers=headers,
+            skip_auto_headers=skip_headers
         ) as response:
             if response.status >= 400:
                 message = await response.text()
@@ -468,3 +475,29 @@ class PlategaClient:
         )
 
         return CancelTransactionPartiallyResponse.model_validate(data)
+
+
+    # Withdrawals
+    # Withdraw card(RU)
+    async def withdraw_card(
+        self,
+        headers: WithdrawCardHeaders,
+        request: WithdrawCardRequest
+    ) -> WithdrawCardResponse:
+        headers = headers.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json",
+            exclude_none=True
+        )
+        data = await self._handle_response(
+            method="POST",
+            url="/api/v1/payouts/card-rub",
+            payload=payload,
+            headers=headers
+        )
+
+        return WithdrawCardResponse.model_validate(data)

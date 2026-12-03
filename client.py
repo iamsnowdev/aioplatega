@@ -32,7 +32,8 @@ from .models import (
     ExportTransactionsJSONRequest,
     GetBalancesResponse,
     GetBalancesResponseData,
-    CancelSupportedResponse
+    CancelSupportedResponse,
+    CancelTransactionResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -429,3 +430,16 @@ class PlategaClient:
         )
 
         return CancelSupportedResponse.model_validate(data)
+
+
+    # Cancel transaction
+    async def cancel_transaction(
+        self,
+        transaction_id: str
+    ) -> CancelTransactionResponse:
+        data = await self._handle_response(
+            method="POST",
+            url=f"/transaction/{transaction_id}/cancel"
+        )
+
+        return CancelTransactionResponse.model_validate(data)

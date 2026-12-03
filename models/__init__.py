@@ -62,6 +62,7 @@ from .get_balances import (
     GetBalancesResponseData
 )
 from .cancel_supported import CancelSupportedResponse
+from .cancel_transaction import CancelTransactionResponse
 
 
 __all__ = [
@@ -140,6 +141,7 @@ __all__ = [
     "GetBalancesResponse",
     "GetBalancesResponseData",
 
-    # Cancels
-    "CancelSupportedResponse"
+    # Cancel supported
+    "CancelSupportedResponse",
+    "CancelTransactionResponse"
 ]

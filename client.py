@@ -37,7 +37,9 @@ from .models import (
     CancelTransactionPartiallyResponse,
     WithdrawCardHeaders,
     WithdrawCardRequest,
-    WithdrawCardResponse
+    WithdrawCardResponse,
+    GetCardsHeaders,
+    GetCardsResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -497,7 +499,33 @@ class PlategaClient:
             method="POST",
             url="/api/v1/payouts/card-rub",
             payload=payload,
-            headers=headers
+            headers=headers,
+            replace_headers=True
         )
 
         return WithdrawCardResponse.model_validate(data)
+
+
+    # Get cards
+    async def get_cards(
+        self,
+        headers: GetCardsHeaders,
+        only_active: bool | None = None
+    ) -> GetCardsResponse:
+        headers = headers.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        url = "/api/v1/cards"
+
+        if only_active is not None:
+            url += f"?onlyActive={only_active}"
+
+        data = await self._handle_response(
+            method="GET",
+            url=url,
+            headers=headers,
+            replace_headers=True
+        )
+
+        return GetCardsResponse.model_validate(data)

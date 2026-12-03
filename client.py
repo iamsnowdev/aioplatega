@@ -33,7 +33,8 @@ from .models import (
     GetBalancesResponse,
     GetBalancesResponseData,
     CancelSupportedResponse,
-    CancelTransactionResponse
+    CancelTransactionResponse,
+    CancelTransactionPartiallyResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -443,3 +444,27 @@ class PlategaClient:
         )
 
         return CancelTransactionResponse.model_validate(data)
+
+
+    # Cancel transaction partial
+    async def cancel_transaction_partially(
+        self,
+        transaction_id: str,
+        amount: float,
+        idempotancy_key: str | uuid.UUID | None = None
+    ) -> CancelTransactionPartiallyResponse:
+        idempotancy_key = str(idempotancy_key or uuid.uuid4())
+        payload: dict[str, float] = {
+            "amount": amount
+        }
+        headers = {
+            "Idempotency-Key": idempotancy_key
+        }
+        data = await self._handle_response(
+            method="POST",
+            url=f"/transaction/{transaction_id}/cancel-partially",
+            payload=payload,
+            headers=headers
+        )
+
+        return CancelTransactionPartiallyResponse.model_validate(data)

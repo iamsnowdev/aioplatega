@@ -74,6 +74,11 @@ from .get_cards import (
     GetCardsResponse,
     GetCardsResponseData
 )
+from .withdraw_crypto_wallet import (
+    WithdrawCryptoWalletHeaders,
+    WithdrawCryptoWalletRequest,
+    WithdrawCryptoWalletResponse
+)
 
 
 __all__ = [
@@ -169,5 +174,10 @@ __all__ = [
     # Get cards
     "GetCardsHeaders",
     "GetCardsResponse",
-    "GetCardsResponseData"
+    "GetCardsResponseData",
+
+    # Withdraw crypto wallet
+    "WithdrawCryptoWalletHeaders",
+    "WithdrawCryptoWalletRequest",
+    "WithdrawCryptoWalletResponse"
 ]

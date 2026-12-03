@@ -39,7 +39,10 @@ from .models import (
     WithdrawCardRequest,
     WithdrawCardResponse,
     GetCardsHeaders,
-    GetCardsResponse
+    GetCardsResponse,
+    WithdrawCryptoWalletHeaders,
+    WithdrawCryptoWalletRequest,
+    WithdrawCryptoWalletResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -529,3 +532,28 @@ class PlategaClient:
         )
 
         return GetCardsResponse.model_validate(data)
+
+
+    # Withdraw crypto wallet
+    async def withdraw_crypto_wallet(
+        self,
+        headers: WithdrawCryptoWalletHeaders,
+        request: WithdrawCryptoWalletRequest
+    ) -> WithdrawCryptoWalletResponse:
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        headers = headers.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        data = await self._handle_response(
+            method="POST",
+            url="/api/v1/payouts/crypto",
+            payload=payload,
+            headers=headers,
+            replace_headers=True
+        )
+
+        return WithdrawCryptoWalletResponse.model_validate(data)

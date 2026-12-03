@@ -29,7 +29,8 @@ from .models import (
     ExportTransactionsCSVResponse,
     ExportTransactionsExcelRequest,
     ExportTransactionsExcelResponse,
-    ExportTransactionsJSONRequest
+    ExportTransactionsJSONRequest,
+    GetBalancesResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -395,3 +396,14 @@ class PlategaClient:
         )
 
         return data
+
+
+    # Balances
+    # Get balances
+    async def get_balances(self) -> GetBalancesResponse:
+        data = await self._handle_response(
+            method="GET",
+            url="/balance/all"
+        )
+
+        return GetBalancesResponse.model_validate(data)

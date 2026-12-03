@@ -42,7 +42,11 @@ from .models import (
     GetCardsResponse,
     WithdrawCryptoWalletHeaders,
     WithdrawCryptoWalletRequest,
-    WithdrawCryptoWalletResponse
+    WithdrawCryptoWalletResponse,
+    GetCryptoWalletsHeaders,
+    GetCryptoWalletsResponse,
+    GetCryptoWalletsResponseWallet,
+    GetCryptoWalletsResponsePagination
 )
 
 from .exceptions import PlategaAPIError
@@ -531,7 +535,7 @@ class PlategaClient:
             replace_headers=True
         )
 
-        return GetCardsResponse.model_validate(data)
+        return GetCardsResponse.model_validate(data).root
 
 
     # Withdraw crypto wallet
@@ -557,3 +561,43 @@ class PlategaClient:
         )
 
         return WithdrawCryptoWalletResponse.model_validate(data)
+
+
+    # Get crypto wallets
+    async def get_crypto_wallets(
+        self,
+        headers: GetCryptoWalletsHeaders,
+        page: int | None = None,
+        size: int | None = None,
+        show_only_active: bool | None = None
+    ) -> GetCryptoWalletsResponse:
+        headers = headers.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        url = "/api/v1/wallets"
+        queries = {
+            "page": page,
+            "size": size,
+            "showOnlyActive": str(show_only_active).lower if show_only_active is not None else None
+        }
+        count = 0
+
+        for query, value in queries.items():
+
+            if value is not None:
+                if count == 0:
+                    url += f"?{query}={value}"
+                else:
+                    url += f"&{query}={value}"
+
+                count += 1
+
+        data = await self._handle_response(
+            method="GET",
+            url=url,
+            headers=headers,
+            replace_headers=True
+        )
+
+        return GetCryptoWalletsResponse.model_validate(data)

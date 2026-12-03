@@ -79,6 +79,12 @@ from .withdraw_crypto_wallet import (
     WithdrawCryptoWalletRequest,
     WithdrawCryptoWalletResponse
 )
+from .get_crypto_wallets import (
+    GetCryptoWalletsHeaders,
+    GetCryptoWalletsResponse,
+    GetCryptoWalletsResponseWallet,
+    GetCryptoWalletsResponsePagination
+)
 
 
 __all__ = [
@@ -179,5 +185,11 @@ __all__ = [
     # Withdraw crypto wallet
     "WithdrawCryptoWalletHeaders",
     "WithdrawCryptoWalletRequest",
-    "WithdrawCryptoWalletResponse"
+    "WithdrawCryptoWalletResponse",
+
+    # Get wallets
+    "GetCryptoWalletsHeaders",
+    "GetCryptoWalletsResponse",
+    "GetCryptoWalletsResponseWallet",
+    "GetCryptoWalletsResponsePagination"
 ]

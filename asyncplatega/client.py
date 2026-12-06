@@ -18,6 +18,7 @@ from .models import (
     CreatePaymentLinkResponse,
     GetPaymentLinkResponse,
     GetPaymentLinkTransactionsResponse,
+    GetPaymentLinkTransactionsQueries,
     DeactivatePaymentLinkRequest,
     DeactivatePaymentLinkResponse,
     CreatePaymentWithMethodRequest,
@@ -280,11 +281,26 @@ class PlategaClient:
     # Get payment link transactions
     async def get_payment_link_transactions(
         self,
+        query_params: GetPaymentLinkTransactionsQueries,
         payment_link_id: str
     ) -> GetPaymentLinkTransactionsResponse:
+        queries = query_params.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        url = f"/v2/payment-links/{payment_link_id}/transactions"
+        count = 0
+
+        for query, value in queries.items():
+            if value is not None:
+                if count == 0:
+                    url += f"?{query}={value}"
+                else:
+                    url += f"&{query}={value}"
+
         data = await self._handle_response(
             method="GET",
-            url=f"/v2/payment-links/{payment_link_id}/transactions"
+            url=url
         )
 
         return GetPaymentLinkTransactionsResponse.model_validate(data)

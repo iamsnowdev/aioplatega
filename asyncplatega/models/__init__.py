@@ -27,7 +27,8 @@ from .create_payment_link import (
 from .get_payment_link import GetPaymentLinkResponse
 from .get_payment_link_transactions import (
     GetPaymentLinkTransactionsResponse,
-    GetPaymentLinkTransactionsItems
+    GetPaymentLinkTransactionsItem,
+    GetPaymentLinkTransactionsQueries
 )
 from .deactivate_payment_link import (
     DeactivatePaymentLinkRequest,
@@ -149,7 +150,8 @@ __all__ = [
 
     # Get payment link transactions
     "GetPaymentLinkTransactionsResponse",
-    "GetPaymentLinkTransactionsItems",
+    "GetPaymentLinkTransactionsItem",
+    "GetPaymentLinkTransactionsQueries",
 
     # Deactivate payment link
     "DeactivatePaymentLinkRequest",

@@ -8,6 +8,7 @@ from .models import (
     CreateSubscriptionResponse,
     GetSubscriptionResponse,
     GetSubscriptionsResponse,
+    GetSubscriptionsQueries,
     CancelSubscriptionResponse,
     SubscriptionUpdateSupportedResponse,
     UpdateSubscriptionRequest,
@@ -155,10 +156,27 @@ class PlategaClient:
 
 
     # Get subscriptions
-    async def get_subscriptions(self) -> GetSubscriptionsResponse:
+    async def get_subscriptions(
+        self,
+        query_params: GetSubscriptionsQueries
+    ) -> GetSubscriptionsResponse:
+        queries = query_params.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        url = "/subscription"
+        count = 0
+
+        for query, value in queries.items():
+            if query is not None:
+                if count == 0:
+                    url += f"?{query}={value}"
+                else:
+                    url += f"&{query}={value}"
+
         data = await self._handle_response(
             method="GET",
-            url="/subscription"
+            url=url
         )
 
         return GetSubscriptionsResponse.model_validate(data)

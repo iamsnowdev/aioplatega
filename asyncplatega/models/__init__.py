@@ -8,7 +8,11 @@ from .get_subscription import (
     GetSubscriptionResponse,
     ChargeMetrics
 )
-from .get_subscriptions import GetSubscriptionsResponse
+from .get_subscriptions import (
+    GetSubscriptionsResponse,
+    GetSubscriptionsQueries,
+    GetSubscriptionsResponseItem
+)
 from .cancel_subscription import CancelSubscriptionResponse
 from .subscription_update_supported import SubscriptionUpdateSupportedResponse
 from .update_subscription import (
@@ -120,6 +124,8 @@ __all__ = [
 
     # Get subscriptions
     "GetSubscriptionsResponse",
+    "GetSubscriptionsQueries",
+    "GetSubscriptionsResponseItem",
 
     # Cancel subscription
     "CancelSubscriptionResponse",

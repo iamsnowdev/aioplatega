@@ -40,6 +40,7 @@ from .models import (
     WithdrawCardResponse,
     GetCardsHeaders,
     GetCardsResponse,
+    GetCardsResponseData,
     WithdrawCryptoWalletHeaders,
     WithdrawCryptoWalletRequest,
     WithdrawCryptoWalletResponse,
@@ -170,7 +171,7 @@ class PlategaClient:
     ) -> CancelSubscriptionResponse:
         data = await self._handle_response(
             method="POST",
-            url=f"subscription/{subscription_id}/cancel"
+            url=f"/subscription/{subscription_id}/cancel"
         )
 
         return CancelSubscriptionResponse.model_validate(data)
@@ -224,16 +225,16 @@ class PlategaClient:
     async def create_payment_link(
         self,
         request: CreatePaymentLinkRequest,
-        idempotancy_key: str | uuid.UUID | None = None
+        idempotency_key: str | uuid.UUID | None = None
     ) -> CreatePaymentLinkResponse:
-        idempotancy_key = str(idempotancy_key or uuid.uuid4())
+        idempotency_key = str(idempotency_key or uuid.uuid4())
         payload = request.model_dump(
             by_alias=True,
             mode="json",
             exclude_none=True
         )
         headers = {
-            "Idempotency-Key": idempotancy_key
+            "Idempotency-Key": idempotency_key
         }
         data = await self._handle_response(
             method="POST",
@@ -475,14 +476,14 @@ class PlategaClient:
         self,
         transaction_id: str,
         amount: float,
-        idempotancy_key: str | uuid.UUID | None = None
+        idempotency_key: str | uuid.UUID | None = None
     ) -> CancelTransactionPartiallyResponse:
-        idempotancy_key = str(idempotancy_key or uuid.uuid4())
+        idempotency_key = str(idempotency_key or uuid.uuid4())
         payload: dict[str, float] = {
             "amount": amount
         }
         headers = {
-            "Idempotency-Key": idempotancy_key
+            "Idempotency-Key": idempotency_key
         }
         data = await self._handle_response(
             method="POST",
@@ -526,7 +527,7 @@ class PlategaClient:
         self,
         headers: GetCardsHeaders,
         only_active: bool | None = None
-    ) -> GetCardsResponse:
+    ) -> list[GetCardsResponseData]:
         headers = headers.model_dump(
             by_alias=True,
             mode="json"
@@ -587,7 +588,7 @@ class PlategaClient:
         queries = {
             "page": page,
             "size": size,
-            "showOnlyActive": str(show_only_active).lower if show_only_active is not None else None
+            "showOnlyActive": str(show_only_active).lower() if show_only_active is not None else None
         }
         count = 0
 
@@ -693,7 +694,7 @@ class PlategaClient:
             url="/api/v1/payouts/steam-rub",
             payload=payload,
             headers=headers,
-            replace_headers=data
+            replace_headers=True
         )
 
         return WithdrawSteamResponse.model_validate(data)

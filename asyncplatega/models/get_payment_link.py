@@ -32,4 +32,4 @@ class GetPaymentLinkResponse(CamelModel):
     administrative_block: bool | None = None
     archived_at: str | None = None
     consumed_at: str | None = None
-    consumed_transacrion_id: str | None = None
+    consumed_transaction_id: str | None = None

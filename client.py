@@ -49,7 +49,9 @@ from .models import (
     WithdrawSBPRequest,
     WithdrawSBPResponse,
     GetSBPRecipientsHeaders,
-    GetSBPRecipientsResponse
+    GetSBPRecipientsResponse,
+    GetSBPBanksHeaders,
+    GetSBPBanksResponse,
 )
 
 from .exceptions import PlategaAPIError
@@ -648,3 +650,22 @@ class PlategaClient:
         )
 
         return GetSBPRecipientsResponse.model_validate(data)
+
+
+    # Get SBP banks
+    async def get_sbp_banks(
+        self,
+        headers: GetSBPBanksHeaders
+    ) -> GetSBPBanksResponse:
+        headers = headers.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        data = await self._handle_response(
+            method="GET",
+            url="/api/v1/sbp-banks",
+            headers=headers,
+            replace_headers=True
+        )
+
+        return GetSBPBanksResponse.model_validate(data)

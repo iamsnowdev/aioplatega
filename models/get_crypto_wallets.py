@@ -1,12 +1,10 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
 from .common import CamelModel
 
 
-class GetCryptoWalletsHeaders(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-
-    authorization: str = Field(alias="Authorization")
+class GetCryptoWalletsHeaders(CamelModel):
+    authorization: str
 
 
 class GetCryptoWalletsResponseWallet(CamelModel):

@@ -95,6 +95,11 @@ from .get_sbp_recipients import (
     GetSBPRecipientsResponse,
     GetSBPRecipientsResponseData
 )
+from .get_sbp_banks import (
+    GetSBPBanksHeaders,
+    GetSBPBanksResponse,
+    GetSBPBanksResponseData
+)
 
 
 __all__ = [
@@ -211,5 +216,10 @@ __all__ = [
     # Get SBP Recipient
     "GetSBPRecipientsHeaders",
     "GetSBPRecipientsResponse",
-    'GetSBPRecipientsResponseData'
+    "GetSBPRecipientsResponseData",
+
+    # Get SBP Banks
+    "GetSBPBanksHeaders",
+    "GetSBPBanksResponse",
+    "GetSBPBanksResponseData"
 ]

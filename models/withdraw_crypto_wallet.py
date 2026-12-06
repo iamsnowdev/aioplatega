@@ -37,6 +37,8 @@ class WithdrawCryptoWalletRequest(CamelModel):
         if self.memo is not None and self.network != "TON":
             raise ValueError("The memo field is only valid for the TON network")
 
+        return self
+
 
 class WithdrawCryptoWalletResponse(CamelModel):
     withdrawal_record_id: str

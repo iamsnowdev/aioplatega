@@ -85,6 +85,11 @@ from .get_crypto_wallets import (
     GetCryptoWalletsResponseWallet,
     GetCryptoWalletsResponsePagination
 )
+from .withdraw_sbp import (
+    WithdrawSBPHeaders,
+    WithdrawSBPRequest,
+    WithdrawSBPResponse
+)
 
 
 __all__ = [
@@ -191,5 +196,10 @@ __all__ = [
     "GetCryptoWalletsHeaders",
     "GetCryptoWalletsResponse",
     "GetCryptoWalletsResponseWallet",
-    "GetCryptoWalletsResponsePagination"
+    "GetCryptoWalletsResponsePagination",
+
+    # Withdraw SBP
+    "WithdrawSBPHeaders",
+    "WithdrawSBPRequest",
+    "WithdrawSBPResponse"
 ]

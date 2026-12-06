@@ -52,6 +52,9 @@ from .models import (
     GetSBPRecipientsResponse,
     GetSBPBanksHeaders,
     GetSBPBanksResponse,
+    WithdrawSteamHeaders,
+    WithdrawSteamRequest,
+    WithdrawSteamResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -669,3 +672,28 @@ class PlategaClient:
         )
 
         return GetSBPBanksResponse.model_validate(data)
+
+
+    # Withdraw steam
+    async def withdraw_steam(
+        self,
+        headers: WithdrawSteamHeaders,
+        request: WithdrawSteamRequest
+    ) -> WithdrawSteamResponse:
+        headers = headers.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        payload = request.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        data = await self._handle_response(
+            method="POST",
+            url="/api/v1/payouts/steam-rub",
+            payload=payload,
+            headers=headers,
+            replace_headers=data
+        )
+
+        return WithdrawSteamResponse.model_validate(data)

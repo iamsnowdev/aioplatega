@@ -100,6 +100,11 @@ from .get_sbp_banks import (
     GetSBPBanksResponse,
     GetSBPBanksResponseData
 )
+from .withdraw_steam import (
+    WithdrawSteamHeaders,
+    WithdrawSteamRequest,
+    WithdrawSteamResponse
+)
 
 
 __all__ = [
@@ -221,5 +226,10 @@ __all__ = [
     # Get SBP Banks
     "GetSBPBanksHeaders",
     "GetSBPBanksResponse",
-    "GetSBPBanksResponseData"
+    "GetSBPBanksResponseData",
+
+    # Withdraw steam
+    "WithdrawSteamHeaders",
+    "WithdrawSteamRequest",
+    "WithdrawSteamResponse"
 ]

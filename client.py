@@ -47,7 +47,9 @@ from .models import (
     GetCryptoWalletsResponse,
     WithdrawSBPHeaders,
     WithdrawSBPRequest,
-    WithdrawSBPResponse
+    WithdrawSBPResponse,
+    GetSBPRecipientsHeaders,
+    GetSBPRecipientsResponse
 )
 
 from .exceptions import PlategaAPIError
@@ -619,7 +621,7 @@ class PlategaClient:
             mode="json"
         )
         data = await self._handle_response(
-            method="GET",
+            method="POST",
             url="/api/v1/payouts/sbp-rub",
             payload=payload,
             headers=headers,
@@ -627,3 +629,22 @@ class PlategaClient:
         )
 
         return WithdrawSBPResponse.model_validate(data)
+
+
+    # Get SBP recipients
+    async def get_sbp_recipients(
+        self,
+        headers: GetSBPRecipientsHeaders
+    ) -> GetSBPRecipientsResponse:
+        headers = headers.model_dump(
+            by_alias=True,
+            mode="json"
+        )
+        data = await self._handle_response(
+            method="GET",
+            url="/api/v1/sbp-recipients",
+            headers=headers,
+            replace_headers=True
+        )
+
+        return GetSBPRecipientsResponse.model_validate(data)

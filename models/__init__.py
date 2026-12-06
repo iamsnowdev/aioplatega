@@ -90,6 +90,11 @@ from .withdraw_sbp import (
     WithdrawSBPRequest,
     WithdrawSBPResponse
 )
+from .get_sbp_recipients import (
+    GetSBPRecipientsHeaders,
+    GetSBPRecipientsResponse,
+    GetSBPRecipientsResponseData
+)
 
 
 __all__ = [
@@ -201,5 +206,10 @@ __all__ = [
     # Withdraw SBP
     "WithdrawSBPHeaders",
     "WithdrawSBPRequest",
-    "WithdrawSBPResponse"
+    "WithdrawSBPResponse",
+
+    # Get SBP Recipient
+    "GetSBPRecipientsHeaders",
+    "GetSBPRecipientsResponse",
+    'GetSBPRecipientsResponseData'
 ]

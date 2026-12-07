@@ -522,7 +522,7 @@ class PlategaClient:
         }
         data = await self._handle_response(
             method="POST",
-            url=f"/transaction/{transaction_id}/cancel-partially",
+            url=f"/transaction/{transaction_id}/cancel-partial",
             payload=payload,
             headers=headers
         )

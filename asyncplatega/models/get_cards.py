@@ -1,10 +1,10 @@
-from pydantic import RootModel
+from pydantic import BaseModel, RootModel, Field
 
 from .common import CamelModel
 
 
-class GetCardsHeaders(CamelModel):
-    authorization: str
+class GetCardsHeaders(BaseModel):
+    authorization: str = Field(alias="Authorization")
 
 
 class GetCardsResponseData(CamelModel):

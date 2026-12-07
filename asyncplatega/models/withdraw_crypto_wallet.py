@@ -1,3 +1,5 @@
+import uuid
+
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -9,18 +11,21 @@ class WithdrawCryptoWalletHeaders(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     authorization: str = Field(alias="Authorization")
-    idempotency_key: str = Field(alias="Idempotency-Key")
-    content_type: str = Field(alias="Content-Type")
+    idempotency_key: str = Field(
+        alias="Idempotency-Key",
+        default_factory=lambda: str(uuid.uuid4())
+    )
+    content_type: str = Field(default="application/json", alias="Content-Type")
 
 
 class WithdrawCryptoWalletRequest(CamelModel):
     wallet_id: str | None = None
     wallet_address: str | None = None
-    currency: str | None = None
-    network: str
-    amount: float
+    currency: Literal["USDT"] | None = None
+    network: str | None = None
+    amount: float = Field(gt=0)
     memo: str | None = None
-    payout_method: str = "CRYPTO"
+    payout_method: Literal["CRYPTO"] = "CRYPTO"
 
     @model_validator(mode="after")
     def validate_crypto_params(self):
@@ -34,7 +39,7 @@ class WithdrawCryptoWalletRequest(CamelModel):
             if self.network is None:
                 raise ValueError("When specifying wallet_address, it is necessary to pass the network")
 
-        if self.memo is not None and self.network != "TON":
+        if self.memo is not None and self.network is not None and self.network != "TON":
             raise ValueError("The memo field is only valid for the TON network")
 
         return self

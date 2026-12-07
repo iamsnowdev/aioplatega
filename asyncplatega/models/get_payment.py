@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, AliasChoices, Field
 
 from .common import CamelModel
 from ..enums import PaymentStatus
@@ -14,7 +14,10 @@ class GetPaymentResponse(CamelModel):
     status: PaymentStatus | None = None
     payment_details: GetPaymentDetails
     merchant_name: str | None = None
-    merchant_id: str | None = None
+    merchant_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("mechant_id", "merchant_id")
+    )
     comission: float | None = None
     payment_method: str | None = None
     expires_in: str | None = None

@@ -55,6 +55,7 @@ from .models import (
     WithdrawSBPResponse,
     GetSBPRecipientsHeaders,
     GetSBPRecipientsResponse,
+    GetSBPRecipientsResponseData,
     GetSBPBanksHeaders,
     GetSBPBanksResponse,
     WithdrawSteamHeaders,
@@ -677,7 +678,7 @@ class PlategaClient:
     async def get_sbp_recipients(
         self,
         headers: GetSBPRecipientsHeaders
-    ) -> GetSBPRecipientsResponse:
+    ) -> list[GetSBPRecipientsResponseData]:
         headers = headers.model_dump(
             by_alias=True,
             mode="json"
@@ -689,7 +690,7 @@ class PlategaClient:
             replace_headers=True
         )
 
-        return GetSBPRecipientsResponse.model_validate(data)
+        return GetSBPRecipientsResponse.model_validate(data).root
 
 
     # Get SBP banks

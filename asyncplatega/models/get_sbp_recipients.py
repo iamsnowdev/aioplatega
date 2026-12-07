@@ -1,10 +1,12 @@
-from pydantic import RootModel
+from pydantic import BaseModel, RootModel, ConfigDict, Field
 
 from .common import CamelModel
 
 
-class GetSBPRecipientsHeaders(CamelModel):
-    authorization: str
+class GetSBPRecipientsHeaders(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    authorization: str = Field(alias="Authorization")
 
 
 class GetSBPRecipientsResponseData(CamelModel):

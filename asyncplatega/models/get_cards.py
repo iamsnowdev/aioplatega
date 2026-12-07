@@ -1,9 +1,10 @@
-from pydantic import BaseModel, RootModel, Field
+from pydantic import BaseModel, ConfigDict, RootModel, Field
 
 from .common import CamelModel
 
 
 class GetCardsHeaders(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
     authorization: str = Field(alias="Authorization")
 
 

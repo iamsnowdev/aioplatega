@@ -32,6 +32,7 @@ from .models import (
     ExportTransactionsExcelRequest,
     ExportTransactionsExcelResponse,
     ExportTransactionsJSONRequest,
+    ExportTransactionsJSONResponse,
     GetBalancesResponse,
     GetBalancesResponseData,
     CancelSupportedResponse,
@@ -442,7 +443,7 @@ class PlategaClient:
     async def export_transactions_json(
         self,
         request: ExportTransactionsJSONRequest
-    ):
+    ) -> ExportTransactionsJSONResponse:
         payload = request.model_dump(
             by_alias=True,
             mode="json",
@@ -458,7 +459,7 @@ class PlategaClient:
             headers=headers
         )
 
-        return data
+        return ExportTransactionsJSONResponse.model_validate(data)
 
 
     # Balances

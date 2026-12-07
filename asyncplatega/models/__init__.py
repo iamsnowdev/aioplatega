@@ -60,7 +60,9 @@ from .export_transactions_excel import (
     ExportTransactionsExcelResponse
 )
 from .export_transactions_json import (
-    ExportTransactionsJSONRequest
+    ExportTransactionsJSONRequest,
+    ExportTransactionsJSONResponse,
+    ExportTransactionsJSONResponseData
 )
 from .get_balances import (
     GetBalancesResponse,
@@ -186,6 +188,8 @@ __all__ = [
 
     # Export transactions to JSON
     "ExportTransactionsJSONRequest",
+    "ExportTransactionsJSONResponse",
+    "ExportTransactionsJSONResponseData",
 
     # Get balances
     "GetBalancesResponse",

@@ -459,7 +459,7 @@ class PlategaClient:
             headers=headers
         )
 
-        return ExportTransactionsJSONResponse.model_validate(data)
+        return ExportTransactionsJSONResponse.model_validate(data).root
 
 
     # Balances

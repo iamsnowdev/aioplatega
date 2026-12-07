@@ -1,4 +1,4 @@
-from pydantic import RootModel, Field
+from pydantic import RootModel
 
 from .common import CamelModel
 

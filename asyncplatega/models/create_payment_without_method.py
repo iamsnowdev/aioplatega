@@ -5,7 +5,7 @@ from ..enums import PaymentStatus
 
 
 class PaymentWithoutMethodDetails(BaseModel):
-    amount: float
+    amount: float = Field(gt=0)
     currency: str = "RUB"
 
 
@@ -13,6 +13,7 @@ class PaymentWithoutMethodMetadata(CamelModel):
     user_email: EmailStr = Field(alias="user_email")
     user_id: str | None = None
     user_name: str | None = None
+    client_ip: str | None = None
 
 
 class CreatePaymentWithoutMethodRequest(CamelModel):
@@ -21,7 +22,6 @@ class CreatePaymentWithoutMethodRequest(CamelModel):
     return_url: str = Field(alias="return")
     failed_url: str
     payload: str | None = None
-    order_id: str | None = None
     metadata: PaymentWithoutMethodMetadata
 
 
@@ -30,4 +30,4 @@ class CreatePaymentWithoutMethodResponse(CamelModel):
     status: PaymentStatus
     url: str
     expires_in: str
-    rate: float
+    rate: float | None = None
